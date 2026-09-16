@@ -7,6 +7,8 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 
+import vazkii.patchouli.client.book.ClientBookRegistry;
+
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -20,11 +22,14 @@ public final class ClientRecipes {
 	private ClientRecipes() {}
 
 	public void receivedRecipes(Collection<RecipeHolder<?>> recipes) {
+		// Both loaders deliver the full recipe set on every sync, so replace instead of accumulate
+		recipesByType.clear();
+		recipesById.clear();
 		for (RecipeHolder<?> recipe : recipes) {
 			recipesByType.computeIfAbsent(recipe.value().getType(), rt -> new java.util.ArrayList<>()).add(recipe);
 			recipesById.put(recipe.id(), recipe);
 		}
-		//ClientBookRegistry.INSTANCE.reload();
+		ClientBookRegistry.INSTANCE.reload();
 	}
 
 	@SuppressWarnings("unchecked")
@@ -43,5 +48,9 @@ public final class ClientRecipes {
 
 	public <R extends Recipe<?>> @Nullable RecipeHolder<R> getRecipeById(Identifier id) {
 		return getRecipeById(ResourceKey.create(Registries.RECIPE, id));
+	}
+
+	public boolean hasRecipes() {
+		return !recipesById.isEmpty();
 	}
 }

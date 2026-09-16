@@ -20,6 +20,7 @@ import vazkii.patchouli.mixin.client.AccessorKeyMapping;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
+import java.util.Optional;
 
 @JeiPlugin
 public class PatchouliJeiPlugin implements IModPlugin {
@@ -46,12 +47,7 @@ public class PatchouliJeiPlugin implements IModPlugin {
 
 	@Override
 	public void registerItemSubtypes(@NotNull ISubtypeRegistration registration) {
-		registration.registerSubtypeInterpreter(VanillaTypes.ITEM_STACK, PatchouliItems.BOOK.value(), (stack, context) -> {
-			if (!stack.has(PatchouliDataComponents.BOOK)) {
-				return "";
-			}
-			return stack.get(PatchouliDataComponents.BOOK).toString();
-		});
+		registration.registerSubtypeInterpreter(VanillaTypes.ITEM_STACK, PatchouliItems.BOOK.value(), (stack, context) -> Optional.ofNullable(stack.get(PatchouliDataComponents.BOOK)).map(Object::toString).orElse(""));
 	}
 
 	@Override

@@ -27,16 +27,34 @@ subprojects {
         mavenLocal()
         mavenCentral()
         maven {
+            name = "Architectury"
+            url = "https://maven.architectury.dev/"
+            content {
+                includeGroup "dev.architectury"
+            }
+        }
+        maven {
             name = "JEI"
             url "https://maven.blamejared.com/"
             content {
                 includeGroup "mezz.jei"
             }
         }
+        maven {
+            name = "Shedaniel"
+            url = "https://maven.shedaniel.me/"
+            content {
+                includeGroup "me.shedaniel"
+                includeGroup "me.shedaniel.cloth"
+            }
+        }
     }
 
     it.dependencies {
         compileOnly "mezz.jei:jei-${jei_mc_version}-common-api:${jei_version}"
+        compileOnly("me.shedaniel:RoughlyEnoughItems-api:${rei_version}") {
+		exclude group: "net.fabricmc", module: "fabric-loader"
+	}
     }
 
     if (it.name != 'Xplat') {

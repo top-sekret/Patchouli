@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -35,6 +36,12 @@ public class FabricModInitializer implements ModInitializer {
 		PatchouliItems.init();
 		PatchouliCriteriaTriggers.submitTriggerRegistrations((id, e) -> Registry.register(BuiltInRegistries.TRIGGER_TYPES, id, e));
 		FiberPatchouliConfig.setup();
+
+		// Since 26.2 vanilla no longer syncs full recipes to the client (only recipe book display entries).
+		// Register every recipe serializer with Fabric's recipe sync so the server sends all recipes to
+		// each player on join/reload; FabricClientInitializer feeds them into ClientRecipes for book pages.
+		BuiltInRegistries.RECIPE_SERIALIZER.forEach(RecipeSynchronization::synchronizeRecipeSerializer);
+
 		CommandRegistrationCallback.EVENT.register((disp, _, _) -> OpenBookCommand.register(disp));
 		UseBlockCallback.EVENT.register(LecternEventHandler::rightClick);
 

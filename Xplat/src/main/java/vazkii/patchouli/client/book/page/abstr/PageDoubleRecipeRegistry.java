@@ -29,7 +29,7 @@ public abstract class PageDoubleRecipeRegistry<T extends Recipe<?>, D extends Re
 	@Nullable
 	private T getRecipe(Identifier id) {
 		var recipeHolder = ClientRecipes.INSTANCE.<T>getRecipeById(id);
-		return recipeHolder != null && recipeHolder.value().getType() == recipeType ? recipeHolder.value() : null;
+		return recipeHolder != null && recipeHolder.value().getType().equals(recipeType) ? recipeHolder.value() : null;
 	}
 
 	@Override
@@ -44,7 +44,10 @@ public abstract class PageDoubleRecipeRegistry<T extends Recipe<?>, D extends Re
 		}
 
 		if (tempRecipe == null) {
-			PatchouliAPI.LOGGER.warn("Recipe {} (of type {}) not found", res, BuiltInRegistries.RECIPE_TYPE.getKey(recipeType));
+			// Only warn if recipes have been synced, otherwise this is expected during initial load
+			if (ClientRecipes.INSTANCE.hasRecipes()) {
+				PatchouliAPI.LOGGER.warn("Recipe {} (of type {}) not found", res, BuiltInRegistries.RECIPE_TYPE.getKey(recipeType));
+			}
 			return null;
 		}
 

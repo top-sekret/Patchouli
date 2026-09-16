@@ -75,6 +75,9 @@ public final class EntityUtil {
 				throw new IllegalArgumentException("Invalid entity data for " + useId + ": " + report);
 			}
 
+			// Assign a dummy ID so the entity can be rendered without being added to the world
+			// Use 1 as INVALID_ENTITY_ID is 0
+			entity.setId(1);
 			return entity;
 		};
 	}

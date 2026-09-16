@@ -26,13 +26,17 @@ public class RecipeTestProcessor implements IComponentProcessor {
 		String recipeId = variables.get("recipe", level.registryAccess()).asString();
 		RecipeHolder<Recipe<?>> recipe = ClientRecipes.INSTANCE.getRecipeById(Identifier.parse(recipeId));
 		if (recipe == null) {
-			throw new IllegalArgumentException("No recipe with id " + recipeId + " found");
+			// Recipes might not be synced yet, so don't throw - just leave recipe as null
+			return;
 		}
 		this.recipe = recipe.value();
 	}
 
 	@Override
 	public @Nullable IVariable process(Level level, String key) {
+		if (recipe == null) {
+			return null;
+		}
 		List<RecipeDisplay> display = recipe.display();
 		if (display.isEmpty()) {
 			return null;

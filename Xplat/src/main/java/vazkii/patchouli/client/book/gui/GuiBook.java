@@ -38,6 +38,7 @@ import vazkii.patchouli.client.book.gui.button.GuiButtonBookBookmark;
 import vazkii.patchouli.client.book.gui.button.GuiButtonBookMarkRead;
 import vazkii.patchouli.client.handler.MultiblockVisualizationHandler;
 import vazkii.patchouli.client.jei.PatchouliJeiPlugin;
+import vazkii.patchouli.client.rei.ReiCompat;
 import vazkii.patchouli.common.base.PatchouliSounds;
 import vazkii.patchouli.common.book.Book;
 import vazkii.patchouli.mixin.client.AccessorScreen;
@@ -345,6 +346,9 @@ public abstract class GuiBook extends Screen {
 		} else if (tooltipStack != null && IXplatAbstractions.INSTANCE.isModLoaded("jei")
 				&& PatchouliJeiPlugin.handleRecipeKeybind(event, tooltipStack)) {
 			return true;
+		} else if (tooltipStack != null && IXplatAbstractions.INSTANCE.isModLoaded("roughlyenoughitems")
+				&& ReiCompat.handleRecipeKeybind(event, tooltipStack)) {
+			return true;
 		}
 		return super.keyPressed(event);
 	}
@@ -568,12 +572,12 @@ public abstract class GuiBook extends Screen {
 
 	public static void openWebLink(Screen prevScreen, String address) {
 		var mc = Minecraft.getInstance();
-		mc.setScreen(new ConfirmLinkScreen(yes -> {
+		mc.gui.setScreen(new ConfirmLinkScreen(yes -> {
 			if (yes) {
 				Util.getPlatform().openUri(address);
 			}
 
-			mc.setScreen(prevScreen);
+			mc.gui.setScreen(prevScreen);
 		}, address, false));
 	}
 

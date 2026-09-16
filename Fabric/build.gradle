@@ -10,14 +10,6 @@ repositories {
 			includeGroup "me.zeroeightsix"
 		}
 	}
-	maven {
-		name = "Shedaniel"
-		url = "https://maven.shedaniel.me/"
-		content {
-			includeGroup "me.shedaniel"
-			includeGroup "me.shedaniel.cloth"
-		}
-	}
 }
 
 loom {
@@ -55,8 +47,13 @@ dependencies {
 	implementation "me.zeroeightsix:fiber:${fiber_version}"
 	include "me.zeroeightsix:fiber:${fiber_version}"
 
-	//modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}") { transitive = false }
-	//modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}") { transitive = false }
+	runtimeOnly("dev.architectury:architectury-fabric:${architectury_version}") {
+		exclude group: "net.fabricmc.fabric-api"
+	}
+	runtimeOnly("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}") {
+		exclude group: "net.fabricmc.fabric-api"
+	}
+	implementation("me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}") { transitive = false }
 }
 
 /*

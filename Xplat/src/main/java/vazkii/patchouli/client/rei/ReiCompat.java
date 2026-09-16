@@ -1,16 +1,26 @@
-/*package vazkii.patchouli.fabric.client.rei;
+package vazkii.patchouli.client.rei;
 
+import me.shedaniel.rei.api.client.config.ConfigObject;
+import me.shedaniel.rei.api.client.favorites.FavoriteEntry;
+import me.shedaniel.rei.api.client.view.ViewSearchBuilder;
+import me.shedaniel.rei.api.common.entry.EntryStack;
+import me.shedaniel.rei.api.common.entry.type.VanillaEntryTypes;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.world.item.ItemStack;
+import vazkii.patchouli.api.PatchouliAPI;
+import vazkii.patchouli.common.base.PatchouliSounds;
 
 public class ReiCompat {
-	public static boolean handleRecipeKeybind(int keyCode, int scanCode, ItemStack stack) {
+	public static boolean handleRecipeKeybind(KeyEvent event, ItemStack stack) {
 		var instance = ConfigObject.getInstance();
-		if (instance.getRecipeKeybind().matchesKey(keyCode, scanCode)) {
+		if (instance.getRecipeKeybind().matchesKey(event.key(), event.scancode())) {
 			return ViewSearchBuilder.builder().addRecipesFor(EntryStack.of(VanillaEntryTypes.ITEM, stack)).open();
 		}
-		if (instance.getUsageKeybind().matchesKey(keyCode, scanCode)) {
+		if (instance.getUsageKeybind().matchesKey(event.key(), event.scancode())) {
 			return ViewSearchBuilder.builder().addUsagesFor(EntryStack.of(VanillaEntryTypes.ITEM, stack)).open();
 		}
-		if (instance.getFavoriteKeyCode().matchesKey(keyCode, scanCode)) {
+		if (instance.getFavoriteKeyCode().matchesKey(event.key(), event.scancode())) {
 			try { // In case the unstable API changes
 				addFavorite(stack);
 			} catch (Exception e) {
@@ -30,7 +40,6 @@ public class ReiCompat {
 	private static void addFavorite(ItemStack stack) {
 		var instance = ConfigObject.getInstance();
 		FavoriteEntry entry = FavoriteEntry.fromEntryStack(EntryStack.of(VanillaEntryTypes.ITEM, stack));
-		instance.getFavoriteEntries().remove(entry);
 		instance.getFavoriteEntries().add(entry);
 	}
-}*/
+}

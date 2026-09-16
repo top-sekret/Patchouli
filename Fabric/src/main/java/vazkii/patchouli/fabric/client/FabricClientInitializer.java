@@ -52,8 +52,8 @@ public class FabricClientInitializer implements ClientModInitializer {
 			ClientRecipes.INSTANCE.receivedRecipes(synchronizedRecipes.recipes());
 		});
 		LevelRenderEvents.END_MAIN.register(context -> {
-			MultiblockVisualizationHandler.INSTANCE.onWorldRenderLast(context.poseStack(), context.levelState().cameraRenderState.viewRotationMatrix);
+			MultiblockVisualizationHandler.INSTANCE.onWorldRenderLast(context.poseStack(), context.levelState().cameraRenderState.viewRotationMatrix, context.submitNodeCollector());
 		});
-		PictureInPictureRendererRegistry.register(ctx -> new MultiblockPiPRenderer(ctx.bufferSource()));
+		PictureInPictureRendererRegistry.register(ctx -> new MultiblockPiPRenderer());
 	}
 }
