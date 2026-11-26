@@ -21,7 +21,8 @@ public class BookCrashHandler implements CrashReportDetail<Object> {
 
 	public static void appendToCrashReport(SystemReport report) {
 		var mc = Minecraft.getInstance();
-		if (mc == null || !(mc.gui.screen() instanceof GuiBook)) {
+		// gui is null when the crash happens during Minecraft construction
+		if (mc == null || mc.gui == null || !(mc.gui.screen() instanceof GuiBook)) {
 			return;
 		}
 		try {
