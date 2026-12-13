@@ -1,6 +1,6 @@
 package vazkii.patchouli.mixin.client;
 
-import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,13 +12,14 @@ import vazkii.patchouli.client.base.ClientTicker;
 
 @Mixin(GameRenderer.class)
 public class MixinGameRenderer {
-	@Inject(at = @At("HEAD"), method = "render(Lnet/minecraft/client/DeltaTracker;Z)V")
-	public void patchouli_renderStart(DeltaTracker deltaTracker, boolean tick, CallbackInfo info) {
-		ClientTicker.renderTickStart(deltaTracker.getGameTimeDeltaPartialTick(false));
+	// 26.3: GameRenderer.render() is argument-less; the DeltaTracker moved to Minecraft
+	@Inject(at = @At("HEAD"), method = "render()V")
+	public void patchouli_renderStart(CallbackInfo info) {
+		ClientTicker.renderTickStart(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false));
 	}
 
-	@Inject(at = @At("RETURN"), method = "render(Lnet/minecraft/client/DeltaTracker;Z)V")
-	public void patchouli_renderEnd(DeltaTracker deltaTracker, boolean tick, CallbackInfo info) {
+	@Inject(at = @At("RETURN"), method = "render()V")
+	public void patchouli_renderEnd(CallbackInfo info) {
 		ClientTicker.renderTickEnd();
 	}
 
