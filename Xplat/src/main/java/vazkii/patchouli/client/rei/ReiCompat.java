@@ -5,22 +5,24 @@ import me.shedaniel.rei.api.client.favorites.FavoriteEntry;
 import me.shedaniel.rei.api.client.view.ViewSearchBuilder;
 import me.shedaniel.rei.api.common.entry.EntryStack;
 import me.shedaniel.rei.api.common.entry.type.VanillaEntryTypes;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.world.item.ItemStack;
+
 import vazkii.patchouli.api.PatchouliAPI;
 import vazkii.patchouli.common.base.PatchouliSounds;
 
 public class ReiCompat {
 	public static boolean handleRecipeKeybind(KeyEvent event, ItemStack stack) {
 		var instance = ConfigObject.getInstance();
-		if (instance.getRecipeKeybind().matchesKey(event.key(), event.scancode())) {
+		if (instance.getRecipeKeybind().matchesKey(event.key(), event.keycode())) {
 			return ViewSearchBuilder.builder().addRecipesFor(EntryStack.of(VanillaEntryTypes.ITEM, stack)).open();
 		}
-		if (instance.getUsageKeybind().matchesKey(event.key(), event.scancode())) {
+		if (instance.getUsageKeybind().matchesKey(event.key(), event.keycode())) {
 			return ViewSearchBuilder.builder().addUsagesFor(EntryStack.of(VanillaEntryTypes.ITEM, stack)).open();
 		}
-		if (instance.getFavoriteKeyCode().matchesKey(event.key(), event.scancode())) {
+		if (instance.getFavoriteKeyCode().matchesKey(event.key(), event.keycode())) {
 			try { // In case the unstable API changes
 				addFavorite(stack);
 			} catch (Exception e) {

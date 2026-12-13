@@ -14,7 +14,7 @@
   "criteria": {
     "slain": {
       "trigger": "minecraft:entity_killed_player",
-      "conditions": { "entity": { "type": "minecraft:zombified_piglin" }}
+      "conditions": { "entity": { "type": "minecraft:entity_properties", "entity": "this", "predicate": { "minecraft:entity_type": "minecraft:zombified_piglin" } } }
     }
   }
 }

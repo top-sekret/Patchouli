@@ -4,15 +4,13 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:dirt"
-    }
+    "#": "minecraft:dirt"
   },
   "result": {
+    "id": "patchouli:guide_book",
     "components": {
       "patchouli:book": "patchouli:comprehensive_test_book"
     },
-    "count": 1,
-    "id": "patchouli:guide_book"
+    "count": 1
   }
 }

@@ -2,6 +2,7 @@ package vazkii.patchouli.client.book.template;
 
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -172,9 +173,11 @@ public class VariableAssigner {
 	}
 
 	private static IVariable stacks(IVariable arg, HolderLookup.Provider registries) {
-		return IVariable.from(arg.as(Ingredient.class).display().resolveForStacks(new ContextMap.Builder()
-				.withParameter(SlotDisplayContext.REGISTRIES, registries)
-				.create(SlotDisplayContext.CONTEXT)).toArray(new ItemStack[0]), registries);
+		// The display context requires a RegistryAccess; the provider we are given always originates
+		// from Level#registryAccess(), which is a RegistryAccess at runtime
+		return IVariable.from(arg.as(Ingredient.class).display().resolveForStacks(ContextMap.builder()
+				.set(SlotDisplayContext.REGISTRIES, (RegistryAccess) registries)
+				.build()).toArray(new ItemStack[0]), registries);
 	}
 
 	private static String ename(String arg) {
